@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <style>
+        img { width: 150px; height: 150px; }
+        .product { border: 1px solid #ccc; padding: 10px; margin: 10px; }
+        .pagination { margin: 20px; }
+        .pagination a { margin: 0 5px; text-decoration: none; }
+        .pagination span.current { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Products</h1>
+
+   {% for product in page_obj %}
+<div class="product">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <p>Price: ₹{{ product.price }}</p>
+
+    {% if product.image %}
+        <img src="{{ product.image.url }}" width="150">
+    {% endif %}
+
+    <form action="{% url 'add' product.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Add to Cart</button>
+    </form>
+</div>
+{% endfor %}
+
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1">&laquo; first</a>
+            <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class="current">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+    </div>
+</body>
+</html>
